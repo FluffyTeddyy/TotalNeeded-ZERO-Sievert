@@ -95,6 +95,44 @@ build UiRoot {
 			hAlign = "left"
 			vAlign = "top"
 			font = "font_munro_32px"
+
+			label = "KG: "+ String(LootGetWeight(loot))
+			if (loot.quantity > 1) {
+				label += " / " + String(loot.quantity * LootGetWeight(loot))
+			}
+		}
+		// Perk EYE FOR VALUE
+		if IsInHub() || HasEyeForValueSkill() { // or skill active
+			build UiText {
+				x = 24
+				y = 102
+				hAlign = "left"
+				vAlign = "top"
+				font = "font_munro_32px"
+
+				if (LootIsTraders(loot))
+				{
+					label = Translate("item.price") + ": " + String(Round(LootGetValuePerUnitDiffMultiplier(loot)))
+					if (loot.quantity > 1) {
+						label += " / " + String(Round(LootGetValueDiffMultiplier(loot)))
+					}
+				}
+				else
+				{
+					label = Translate("ui.sell_for") + ": " + String(Round(LootGetValueSellPerUnit(loot)))
+					if (loot.quantity > 1) {
+						label += " / " + String(Round(LootGetValueSell(loot)))
+					}
+				}
+			}
+		}
+
+		build UiText {
+			x = 24
+			y = 140
+			hAlign = "left"
+			vAlign = "top"
+			font = "font_munro_32px"
 			if (IsInHubOrInRaid())
 			{
 				label = Translate("ui.in_stash") + ": " + String(StashGetTotalOfAnItem(LootGetItem(loot)))
@@ -115,56 +153,12 @@ build UiRoot {
 
 			build UiText {
 				x = 24
-				y = 102
+				y = 178
 				hAlign = "left"
 				vAlign = "top"
 				font = "font_munro_32px"
 
 				label = "Total Needed: " + String(_total_needed)
-			}
-		}
-
-		build UiText {
-			x = 24
-			y = 102
-			if (ItemIsTracked(LootGetItem(loot))) {
-				y = 140
-			}
-			hAlign = "left"
-			vAlign = "top"
-			font = "font_munro_32px"
-
-			label = "KG: "+ String(LootGetWeight(loot))
-			if (loot.quantity > 1) {
-				label += " / " + String(loot.quantity * LootGetWeight(loot))
-			}
-		}
-		// Perk EYE FOR VALUE
-		if IsInHub() || HasEyeForValueSkill() { // or skill active
-			build UiText {
-				x = 24
-				y = 140
-				if (ItemIsTracked(LootGetItem(loot))) {
-					y = 178
-				}
-				hAlign = "left"
-				vAlign = "top"
-				font = "font_munro_32px"
-
-				if (LootIsTraders(loot))
-				{
-					label = Translate("item.price") + ": " + String(Round(LootGetValuePerUnitDiffMultiplier(loot)))
-					if (loot.quantity > 1) {
-						label += " / " + String(Round(LootGetValueDiffMultiplier(loot)))
-					}
-				}
-				else
-				{
-					label = Translate("ui.sell_for") + ": " + String(Round(LootGetValueSellPerUnit(loot)))
-					if (loot.quantity > 1) {
-						label += " / " + String(Round(LootGetValueSell(loot)))
-					}
-				}
 			}
 		}
 

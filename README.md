@@ -1,6 +1,6 @@
 # Total Needed for ZERO Sievert
 
-Adds a **Total Needed** row to item tooltips. It sums the required amounts for every tracked quest and crafting recipe that uses the hovered item, making it easy to compare the total directly with **In Stash**.
+Adds a **Total Needed** row to the bottom of the tooltip's left-side stats. It sums the required amounts for every tracked quest and crafting recipe that uses the hovered item, making it easy to compare the total directly with **In Stash**.
 
 For tracked requirements of 1, 6, and 10, the tooltip displays:
 
@@ -26,9 +26,9 @@ Tooltip mods commonly replace the same `ZS_vanilla/ui/tooltip_item.ui` file, so 
 
 1. Install your other tooltip mods first.
 2. Open the resulting `ZS_vanilla/ui/tooltip_item.ui` file.
-3. Copy the block from `in_stash_and_total_needed_snippet.ui`.
-4. Paste it inside the main `UiModalBack` block, immediately after the **In Stash** `UiText` block.
-5. If `y = 102` is already occupied, choose the next unused left-side text row.
+3. Move the existing **In Stash** `UiText` block to the bottom of the left-side stats.
+4. Copy the block from `in_stash_and_total_needed_snippet.ui` and paste it immediately after **In Stash** inside the main `UiModalBack` block.
+5. Use two consecutive free rows. The included vanilla layout uses `y = 140` for In Stash and `y = 178` for Total Needed.
 6. Move later left-side content down enough to prevent overlap. Vanilla rows are spaced 38 pixels apart.
 
 A manual merge is necessary because different tooltip mods can use different rows and coordinates.

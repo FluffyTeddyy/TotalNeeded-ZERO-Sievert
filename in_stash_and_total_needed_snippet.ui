@@ -1,7 +1,7 @@
-// Paste this block inside tooltip_item.ui's main UiModalBack block,
-// immediately after the vanilla In Stash UiText block.
-// The supplied y value is the next vanilla row. If another tooltip mod already
-// uses it, choose a free row and move later left-side content to prevent overlap.
+// First move the existing In Stash UiText to the bottom of the left-side stats.
+// In the vanilla layout, use y = 140 for In Stash. Then paste this block directly
+// after it inside the main UiModalBack block. If another tooltip mod already uses
+// these rows, choose two consecutive free rows and move later content as needed.
 
 if (ItemIsTracked(LootGetItem(loot))) {
 	var _tracked_item = LootGetItem(loot)
@@ -15,7 +15,7 @@ if (ItemIsTracked(LootGetItem(loot))) {
 
 	build UiText {
 		x = 24
-		y = 102
+		y = 178
 		hAlign = "left"
 		vAlign = "top"
 		font = "font_munro_32px"
