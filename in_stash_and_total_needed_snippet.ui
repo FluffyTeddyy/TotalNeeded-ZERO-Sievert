@@ -1,0 +1,23 @@
+// Paste these blocks inside tooltip_item.ui's main UiModalBack block.
+// Set y values to two consecutive free rows in your tooltip layout.
+
+if (ItemIsTracked(LootGetItem(loot))) {
+	var _tracked_item = LootGetItem(loot)
+	var _total_needed = 0
+	var _total_index = 0
+
+	while (_total_index < ItemTrackedGetArrayLength(_tracked_item)) {
+		_total_needed += ItemTrackedGetTrackReqAmount(_tracked_item, _total_index)
+		_total_index += 1
+	}
+
+	build UiText {
+		x = 24
+		y = 216
+		hAlign = "left"
+		vAlign = "top"
+		font = "font_munro_32px"
+
+		label = "Total Needed: " + String(_total_needed)
+	}
+}
