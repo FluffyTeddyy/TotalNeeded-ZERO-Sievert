@@ -11,6 +11,8 @@ Total Needed: 17
 
 The individual tracked-requirement rows remain unchanged. Total Needed shows the complete required amount; it does not subtract the number already in your stash.
 
+<img width="1228" height="924" alt="image" src="https://github.com/user-attachments/assets/b42430cd-7a17-4695-b044-4eb1501f7003" />
+
 ## Installation
 
 To use the mod on its own:
