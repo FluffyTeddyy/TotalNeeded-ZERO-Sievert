@@ -64,12 +64,12 @@ build UiRoot {
 
 							if (ItemTrackedGetTrackType(_item,i) == "tracking type craft") {
 								Log("item name " + ItemTrackedGetTrackCraftItem(_item,i))
-								label = StringReplace(StringReplace(Translate("Needed X item to craft"),"[AMOUNT_REQUIRED]",String(ItemTrackedGetTrackReqAmount(_item , i))),"[ITEM_NAME]",ItemGetName(ItemTrackedGetTrackCraftItem(_item,i)))
+								label = StringReplace(StringReplace(Translate("item.needed_x_item_to_craft"),"[AMOUNT_REQUIRED]",String(ItemTrackedGetTrackReqAmount(_item , i))),"[ITEM_NAME]",ItemGetName(ItemTrackedGetTrackCraftItem(_item,i)))
 							}
 
 							if (ItemTrackedGetTrackType(_item,i) == "tracking type quest") {
 								Log(ItemTrackedGetTrackType(_item,i))
-								label = StringReplace(StringReplace(Translate("Needed X for quest"),"[AMOUNT_REQUIRED]",String(ItemTrackedGetTrackReqAmount(_item , i))),"[QUEST_NAME]",QuestGetName(ItemTrackedGetTrackQuestID(_item,i)))
+								label = StringReplace(StringReplace(Translate("quest.item.needed_x_for_quest"),"[AMOUNT_REQUIRED]",String(ItemTrackedGetTrackReqAmount(_item , i))),"[QUEST_NAME]",QuestGetName(ItemTrackedGetTrackQuestID(_item,i)))
 							}
 
 						}
@@ -95,66 +95,12 @@ build UiRoot {
 			hAlign = "left"
 			vAlign = "top"
 			font = "font_munro_32px"
-
-			label = "KG: "+ String(LootGetWeight(loot))
-			if (loot.quantity > 1) {
-				label += " / " + String(loot.quantity * LootGetWeight(loot))
+			if (IsInHubOrInRaid())
+			{
+				label = Translate("ui.in_stash") + ": " + String(StashGetTotalOfAnItem(LootGetItem(loot)))
+			} else {
+				label = ""
 			}
-		}
-			build UiText {
-				x = 24
-				y = 102
-				hAlign = "left"
-				vAlign = "top"
-				font = "font_munro_32px"
-
-				if (LootIsTraders(loot))
-				{
-					label = Translate("Buy for") + ": " + String(Round(LootGetValuePerUnitDiffMultiplier(loot)))
-					if (loot.quantity > 1) {
-						label += " / " + String(Round(LootGetValueDiffMultiplier(loot)))
-					}
-				}
-				else if (!GameInRaid() || HasEyeForValueSkill())
-				{
-					label = Translate("Sell for") + ": " + String(Round(LootGetValueSellPerUnit(loot)))
-					if (loot.quantity > 1) {
-						label += " / " + String(Round(LootGetValueSell(loot)))
-					}
-				}
-			}
-
-		build UiText {
-			x = 24
-			y = 140
-			hAlign = "left"
-			vAlign = "top"
-			font = "font_munro_32px"
-
-			lootWeightRatio = LootGetValueSellPerUnit(loot)/LootGetWeight(loot)
-
-			label = "Value Ratio: "
-			if (LootGetWeight(loot) > 0){
-				if(lootWeightRatio < 1){
-					label += "<1/KG"
-				}
-				else{
-					label += String(Round(lootWeightRatio)) + "/KG"
-				}
-			}
-			else {
-				label += "∞/KG"
-			}
-		}
-
-		build UiText {
-			x = 24
-			y = 178
-			hAlign = "left"
-			vAlign = "top"
-			font = "font_munro_32px"
-
-			label = Translate("ui.in_stash") + ": " + String(StashGetTotalOfAnItem(LootGetItem(loot)))
 		}
 
 		if (ItemIsTracked(LootGetItem(loot))) {
@@ -169,7 +115,7 @@ build UiRoot {
 
 			build UiText {
 				x = 24
-				y = 216
+				y = 102
 				hAlign = "left"
 				vAlign = "top"
 				font = "font_munro_32px"
@@ -180,9 +126,53 @@ build UiRoot {
 
 		build UiText {
 			x = 24
-			y = 216
+			y = 102
 			if (ItemIsTracked(LootGetItem(loot))) {
-				y = 254
+				y = 140
+			}
+			hAlign = "left"
+			vAlign = "top"
+			font = "font_munro_32px"
+
+			label = "KG: "+ String(LootGetWeight(loot))
+			if (loot.quantity > 1) {
+				label += " / " + String(loot.quantity * LootGetWeight(loot))
+			}
+		}
+		// Perk EYE FOR VALUE
+		if IsInHub() || HasEyeForValueSkill() { // or skill active
+			build UiText {
+				x = 24
+				y = 140
+				if (ItemIsTracked(LootGetItem(loot))) {
+					y = 178
+				}
+				hAlign = "left"
+				vAlign = "top"
+				font = "font_munro_32px"
+
+				if (LootIsTraders(loot))
+				{
+					label = Translate("item.price") + ": " + String(Round(LootGetValuePerUnitDiffMultiplier(loot)))
+					if (loot.quantity > 1) {
+						label += " / " + String(Round(LootGetValueDiffMultiplier(loot)))
+					}
+				}
+				else
+				{
+					label = Translate("ui.sell_for") + ": " + String(Round(LootGetValueSellPerUnit(loot)))
+					if (loot.quantity > 1) {
+						label += " / " + String(Round(LootGetValueSell(loot)))
+					}
+				}
+			}
+		}
+
+		build UiText {
+			x = 24
+			y = 190
+			if (ItemIsTracked(LootGetItem(loot))) {
+				y = 228
 			}
 			hAlign = "left"
 			vAlign = "top"

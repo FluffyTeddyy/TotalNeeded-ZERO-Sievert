@@ -1,5 +1,7 @@
-// Paste these blocks inside tooltip_item.ui's main UiModalBack block.
-// Set y values to two consecutive free rows in your tooltip layout.
+// Paste this block inside tooltip_item.ui's main UiModalBack block,
+// immediately after the vanilla In Stash UiText block.
+// The supplied y value is the next vanilla row. If another tooltip mod already
+// uses it, choose a free row and move later left-side content to prevent overlap.
 
 if (ItemIsTracked(LootGetItem(loot))) {
 	var _tracked_item = LootGetItem(loot)
@@ -13,7 +15,7 @@ if (ItemIsTracked(LootGetItem(loot))) {
 
 	build UiText {
 		x = 24
-		y = 216
+		y = 102
 		hAlign = "left"
 		vAlign = "top"
 		font = "font_munro_32px"
